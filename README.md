@@ -1,24 +1,20 @@
 # SIDRA PERFUME
 
-Arabic-first perfume storefront MVP for the Sidra brand.
+Arabic-first perfume storefront for the Sidra brand.
 
-## Current build
-- Responsive Arabic storefront, product browsing and filtering.
-- Shopping cart and customer order form.
-- Summary-focused dashboard and local product editor.
-- Olive-green visual direction inspired by the Sidra tree identity.
+## Current architecture
+- The storefront reads active products and variants from the central **Smart Growth OS Supabase** project.
+- Customer orders are submitted through the secured `sidra_place_order` database function; order totals and variant prices are calculated server-side.
+- Product, category, variant and order administration is handled from the central Smart Growth OS dashboard.
+- No dedicated Supabase project is created for Sidra.
+- The existing Excel workbook remains the operational source for detailed inventory, purchasing and accounting. The website provides the customer-facing catalog and order channel.
 
-## Important status
-This is a **front-end MVP / preview**, not a production commerce system yet. Demo products and orders are stored in the visitor's browser using localStorage. The demo admin code is not secure and must not be used for real administration. No Supabase project is connected yet.
+## Management
+- Store admin: https://asemitqan-cell.github.io/smart-growth-os-5./sidra-admin.html
+- Central operations: https://asemitqan-cell.github.io/smart-growth-os-5./operations.html
+- Public storefront: https://asemitqan-cell.github.io/sidra-perf/
 
-The admin area is intentionally summary-focused. The existing Excel workbook remains the operational system; the web app should not duplicate its accounting, stock, purchasing, or detailed ERP workflows.
+Access to the store admin requires an authenticated Smart Growth OS account that is explicitly authorized in `sidra_admins`. The storefront never contains a service-role key or a hard-coded admin PIN.
 
-## Publish
-A GitHub Actions workflow is included at `.github/workflows/deploy.yml`. In repository Settings → Pages, select **GitHub Actions** as the build and deployment source if Pages is not already configured.
-
-## Next production steps
-1. Create a dedicated Supabase project for Sidra (not Horizon).
-2. Add the database schema and secure RLS policies for catalog, customer orders and summary reporting.
-3. Connect the app using the project's public anon/publishable key; never put a service-role key in browser code.
-4. Replace sample products and prices with Sidra's real catalog and map only the required summary fields from the workbook.
-5. Decide whether the workbook stays in Excel/OneDrive or is migrated. VBA macros do not run in Google Sheets; migration requires rebuilding the relevant automation in Apps Script.
+## Publishing
+GitHub Pages is deployed from the repository's GitHub Actions workflow. The public catalog is read-only for visitors; order creation is routed through the controlled database function, and customer order records are not publicly readable.
